@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: skillful-kepler-cc11411433-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-0bd4f7-coll-9d3cbfa08c02434983334933c647ed2b/ # e.g. /infallible-naveen-... skillful-kepler-cc11411433/
+  scaleTargetRef:
+    name: skillful-kepler-cc11411433-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: skillful-kepler-cc11411433-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
